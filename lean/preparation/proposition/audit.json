@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The target includes n or m equal to zero as well as n equal to m without exceptions.",
+      "clause": "product",
+      "conclusion": "The right side multiplies m by n and the left side multiplies n by m in both texts.",
+      "definitions": "The asterisk on Nat denotes multiplication in both declarations. The equality relates the same natural number products.",
+      "dependencies": "Mathlib imports the core Nat operations. The statement introduces no extra axioms or definitions.",
+      "hypotheses": "Both factors may be arbitrary natural numbers. Neither formulation has a positivity premise.",
+      "nonvacuity": "The pair of natural numbers two and three is in the domain and gives the equality six equals six.",
+      "quantifiers": "The source universally binds n and m. Both binders occur in the same order over Nat in the frozen target.",
+      "scope_and_credit": "The named result Nat.mul_comm is already in Lean 4.35. Credit belongs to the Lean contributors.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "44cb3f315653cd0db1d51856ef4aeae44735ed0d352b6993fb541ef0a087e432",
+  "repository": "lean4human-staging/L4H-20261219-135309-6AD5-NaturalMultiplicationCommutes",
+  "reviewer_operation": "site-review-Oz5R3ZdlNVOfBlY9yOBVZJKaUX1RBlj-qZkmg5FWE8c",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The pinned source at Init/Data/Nat/Basic.lean line 215 states exactly one universal equation for two natural numbers. There are no additional conclusions or restrictions.",
+  "source_digest": "745ffd191d3868c895dc432a2f43e43515e9ba5a089fe194ccb6582c291ffc70",
+  "target_id": "proposition"
+}
