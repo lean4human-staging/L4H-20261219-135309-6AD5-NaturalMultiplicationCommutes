@@ -1,3 +1,19 @@
+# Staging verification of commutativity of natural number multiplication
+
+## Original statement
+
+For all natural numbers $n,m$, prove that $n m = m n$.
+
+## Source or original work
+
+Lean 4 v4.35.0, Init.Data.Nat.Basic, Nat.mul_comm. https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Data/Nat/Basic.lean#L215
+
+## Definitions and assumptions
+
+Both factors range over all natural numbers, including zero.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
