@@ -9,5 +9,33 @@
   "harness_revision": "1380b21ebd6fb5b4bdfead5e585487f932178f23",
   "repository": "lean4human-staging/L4H-20261219-135309-6AD5-NaturalMultiplicationCommutes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "0df9cff110005685a355aa65594c20219eb1e377819e1692782a683a7c1fef81",
+      "source": {
+        "revision": "8ae99ea98d79c76a91513d5d3a74941b92baff21",
+        "path": "README.md",
+        "sha256": "745ffd191d3868c895dc432a2f43e43515e9ba5a089fe194ccb6582c291ffc70",
+        "authors": [
+          "Lean contributors"
+        ],
+        "locator": "https://github.com/leanprover/lean4/blob/v4.35.0/src/Init/Data/Nat/Basic.lean#L215 (Nat.mul_comm)",
+        "prior_credit": "The Lean authors already formalized this theorem as Nat.mul_comm. This staging submission checks the proof workflow."
+      },
+      "reading": {
+        "en": {
+          "statement": "For all natural numbers $n,m$, prove that $n m = m n$.",
+          "title": "Staging verification of commutativity of natural number multiplication",
+          "value": "The order of two natural factors does not change their product."
+        },
+        "zh": {
+          "statement": "对任意自然数 $n,m$，证明 $n m = m n$。",
+          "title": "预发布验收：自然数乘法交换律",
+          "value": "两个自然数相乘时，交换因数的顺序不改变乘积。"
+        }
+      }
+    }
+  }
 }
