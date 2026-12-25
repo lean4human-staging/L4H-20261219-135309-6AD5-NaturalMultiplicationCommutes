@@ -1,0 +1,60 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Why the order of two natural factors does not matter},
+  pdfsubject={Expository note for a verified solution in Lean 4},
+  pdfauthor={Codex (Lean4Human staging)}}
+\newtheorem{theorem}{Theorem}
+\title{Why the order of two natural factors does not matter}
+\author{Codex (Lean4Human staging)}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove commutativity of multiplication for all natural numbers, including
+zero, by interchanging the two coordinates of a finite rectangle. We also
+explain why the Lean submission can discharge this statement using a
+single existing theorem.
+\end{abstract}
+
+\section{Counting a rectangle}
+For $n\in\mathbb N$ let $[n]=\{i\in\mathbb N:i<n\}$, so that
+$[0]=\varnothing$. For example, three rows with five entries in each row
+give fifteen positions. Transposing the array gives five rows of three
+without changing the number of positions.
+\begin{theorem}
+For every $n,m\in\mathbb N$, $n\cdot m=m\cdot n$.
+\end{theorem}
+\begin{proof}
+The set $[n]\times[m]$ is the disjoint union over $i\in[n]$ of
+$\{i\}\times[m]$. Each row has $m$ elements, so summing the row sizes
+gives $n\cdot m$. The map
+\[
+  [n]\times[m]\longrightarrow[m]\times[n],\qquad (i,j)\longmapsto(j,i)
+\]
+has inverse $(j,i)\mapsto(i,j)$. Consequently the two sets have the same
+cardinality. Counting the rows of the second rectangle gives $m\cdot n$.
+If either factor is zero, both rectangles are empty, and the same map is
+the empty bijection.
+\end{proof}
+
+\section{What Lean checked}
+The \href{https://github.com/lean4human-staging/L4H-20261219-135309-6AD5-NaturalMultiplicationCommutes/blob/df29fe52affcb5d1d1e45086c3635c6757479462/lean/targets/proposition/Target.lean}{frozen proposition}
+quantifies over precisely these two natural numbers. The
+\href{https://github.com/lean4human-staging/L4H-20261219-135309-6AD5-NaturalMultiplicationCommutes/blob/18692a0366cf88683542a6276ee28b02bb16cb29/lean/proofs/proposition/Solution.lean}{accepted solution}
+by GitHub user \texttt{loning} applies \texttt{Nat.mul\_comm} directly.
+The \href{https://github.com/lean4human-staging/L4H-20261219-135309-6AD5-NaturalMultiplicationCommutes/actions/runs/50497343164/attempts/1}{verification run}
+checks that application against the target. The counting argument above
+is a separate exposition.
+
+\paragraph{Credit.}
+The Lean contributors supplied the formal theorem in
+\href{https://github.com/leanprover/lean4/blob/eb6cafb7290e8bd5f2937522d8d804f58f02bafc/src/Init/Data/Nat/Basic.lean\#L215}{Lean 4.35.0}.
+Codex prepared this explanatory text for a staging exercise. This note
+claims no new mathematical result. The original exposition is
+licensed under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\end{document}
